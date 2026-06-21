@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>پیشتازان: ماجرای کلاس ۱۱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ SPLASH / LOADING ============ -->
+  <div id="screen-splash" class="screen active">
+    <div class="splash-wrap">
+      <div class="splash-badge">دبیرستان</div>
+      <h1 class="splash-title">پیشتازان</h1>
+      <div class="splash-sub">ماجرای کلاس یازدهم</div>
+      <div class="splash-bar"><div class="splash-bar-fill" id="splashFill"></div></div>
+      <div class="splash-tip" id="splashTip">در حال زنگ تفریح شدن مدرسه...</div>
+    </div>
+  </div>
+
+  <!-- ============ NAME PICKER ============ -->
+  <div id="screen-namepick" class="screen">
+    <div class="topbar"><div class="topbar-title">انتخاب شخصیت</div></div>
+    <div class="scrollarea">
+      <div class="np-intro">
+        <div class="np-emoji">🎒</div>
+        <h2>تو کی هستی؟</h2>
+        <p class="np-sub">اسمت رو انتخاب کن تا داستان از زبون تو روایت بشه</p>
+      </div>
+      <div class="np-tabs">
+        <button class="np-tab active" data-class="انسانی">۱۱ انسانی</button>
+        <button class="np-tab" data-class="تجربی">۱۱ تجربی</button>
+      </div>
+      <div class="np-grid" id="npGrid"></div>
+    </div>
+    <div class="bottombar">
+      <button class="btn btn-primary" id="npConfirmBtn" disabled>شروع ماجرا</button>
+    </div>
+  </div>
+
+  <!-- ============ MAIN MENU ============ -->
+  <div id="screen-menu" class="screen">
+    <div class="menu-bg-deco"></div>
+    <div class="menu-wrap">
+      <div class="menu-header">
+        <div class="menu-avatar" id="menuAvatar">ج</div>
+        <div class="menu-header-text">
+          <div class="menu-greeting">سلام،</div>
+          <div class="menu-name" id="menuPlayerName">جعفری</div>
+        </div>
+        <button class="menu-switch" id="menuSwitchBtn" title="تغییر شخصیت">↺</button>
+      </div>
+
+      <h1 class="menu-logo">پیشتازان</h1>
+      <div class="menu-logo-sub">ماجرای کلاس یازدهم</div>
+
+      <div class="menu-buttons">
+        <button class="menu-btn menu-btn-story" id="btnStory">
+          <span class="menu-btn-icon">📖</span>
+          <span class="menu-btn-text">
+            <b>ادامه داستان</b>
+            <small id="storyProgressLabel">فصل ۱ از ۶</small>
+          </span>
+        </button>
+        <button class="menu-btn menu-btn-mini" id="btnMinigames">
+          <span class="menu-btn-icon">🎮</span>
+          <span class="menu-btn-text"><b>مینی‌گیم‌ها</b><small>تک‌نفره یا با دوستت</small></span>
+        </button>
+        <button class="menu-btn menu-btn-chars" id="btnCharacters">
+          <span class="menu-btn-icon">👥</span>
+          <span class="menu-btn-text"><b>اهالی مدرسه</b><small>دانش‌آموزها و معلم‌ها</small></span>
+        </button>
+        <button class="menu-btn menu-btn-about" id="btnAbout">
+          <span class="menu-btn-icon">ℹ️</span>
+          <span class="menu-btn-text"><b>درباره بازی</b><small>راهنما و اطلاعات</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CHARACTERS / SCHOOL DIRECTORY ============ -->
+  <div id="screen-characters" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" data-back="screen-menu">←</button>
+      <div class="topbar-title">اهالی مدرسه پیشتازان</div>
+    </div>
+    <div class="scrollarea" id="charactersList"></div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <div id="screen-about" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" data-back="screen-menu">←</button>
+      <div class="topbar-title">درباره بازی</div>
+    </div>
+    <div class="scrollarea">
+      <div class="about-card">
+        <h3>🏫 درباره پیشتازان</h3>
+        <p>این بازی یه ماجرای طنز و داستانیه که توی دبیرستان پیشتازان می‌گذره؛ جایی که کلاس‌های ۷ تا ۱۲ درس می‌خونن، اما داستان ما بیشتر دور و بر کلاس‌های یازدهم انسانی و تجربی می‌چرخه.</p>
+      </div>
+      <div class="about-card">
+        <h3>🎮 مینی‌گیم‌ها</h3>
+        <p>هر مینی‌گیم رو می‌تونی تنها در برابر هوش مصنوعی بازی کنی، یا با ساختن یه اتاق آنلاین، گوشیت رو به دوستت وصل کنی و رودررو رقابت کنید؛ حتی اگه کیلومترها از هم فاصله داشته باشید.</p>
+      </div>
+      <div class="about-card">
+        <h3>💾 ذخیره‌سازی</h3>
+        <p>پیشرفت داستان و بهترین امتیازهات روی همین مرورگر گوشیت ذخیره می‌شه.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STORY SCREEN ============ -->
+  <div id="screen-story" class="screen">
+    <div class="story-bg" id="storyBg"></div>
+    <div class="story-topbar">
+      <button class="topbar-back" data-back="screen-menu">←</button>
+      <div class="story-chapter-label" id="storyChapterLabel">فصل ۱</div>
+      <button class="story-skip" id="storySkipBtn">⏭</button>
+    </div>
+
+    <div class="story-stage" id="storyStage">
+      <div class="story-char-left" id="storyCharLeft"></div>
+      <div class="story-char-right" id="storyCharRight"></div>
+    </div>
+
+    <div class="story-box-wrap">
+      <div class="story-namebox" id="storyNamebox"></div>
+      <div class="story-textbox" id="storyTextbox">
+        <div class="story-text" id="storyText"></div>
+        <div class="story-tap-hint" id="storyTapHint">▼</div>
+      </div>
+      <div class="story-choices" id="storyChoices"></div>
+    </div>
+  </div>
+
+  <!-- ============ MINIGAME HUB ============ -->
+  <div id="screen-minihub" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" data-back="screen-menu">←</button>
+      <div class="topbar-title">مینی‌گیم‌ها</div>
+    </div>
+    <div class="scrollarea" id="miniHubGrid"></div>
+  </div>
+
+  <!-- ============ MULTIPLAYER LOBBY (per game) ============ -->
+  <div id="screen-lobby" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" data-back="screen-minihub">←</button>
+      <div class="topbar-title" id="lobbyTitle">بازی آنلاین</div>
+    </div>
+    <div class="scrollarea">
+      <div class="lobby-wrap">
+        <div class="lobby-emoji" id="lobbyEmoji">🎮</div>
+        <div class="lobby-mode-tabs">
+          <button class="lobby-tab active" id="lobbyTabHost">ساخت اتاق</button>
+          <button class="lobby-tab" id="lobbyTabJoin">ورود به اتاق</button>
+        </div>
+
+        <div class="lobby-panel" id="lobbyHostPanel">
+          <p class="lobby-desc">یه اتاق بساز و کد رو برای دوستت بفرست</p>
+          <div class="lobby-code-box" id="lobbyCodeBox">------</div>
+          <button class="btn btn-secondary" id="lobbyCopyBtn">📋 کپی کد</button>
+          <div class="lobby-status" id="lobbyStatus">در حال ساخت اتاق...</div>
+        </div>
+
+        <div class="lobby-panel hidden" id="lobbyJoinPanel">
+          <p class="lobby-desc">کد ۶ رقمی دوستت رو وارد کن</p>
+          <input type="text" id="lobbyJoinInput" class="lobby-input" maxlength="6" placeholder="مثلاً ۱۲۳۴۵۶" inputmode="numeric">
+          <button class="btn btn-primary" id="lobbyJoinBtn">اتصال</button>
+          <div class="lobby-status" id="lobbyJoinStatus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ GAME CONTAINER (all minigames render here) ============ -->
+  <div id="screen-game" class="screen">
+    <div class="game-topbar">
+      <button class="topbar-back" id="gameBackBtn">←</button>
+      <div class="game-title" id="gameTitle">بازی</div>
+      <div class="game-conn-badge hidden" id="gameConnBadge"><span class="dot"></span><span id="gameConnLabel">وصل</span></div>
+    </div>
+    <div class="game-stage" id="gameStage"></div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div id="toast" class="toast"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
